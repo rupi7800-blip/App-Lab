@@ -2,8 +2,7 @@ import os, re, hashlib
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "info@example.com"  # DA SOSTITUIRE
 SITE = "https://rupi7800-blip.github.io/App-Lab/"  # aggiornare se si usa un dominio proprio
-NAV = [("index.html", "Home"), ("servizi.html", "Servizi"), ("come-lavoriamo.html", "Come lavoriamo"),
-       ("esempi.html", "Esempi"), ("progetti.html", "Progetti"), ("contatti.html", "Contatti")]
+NAV = [("index.html", "Home"), ("progetti.html", "Le app"), ("filosofia.html", "La nostra idea"), ("contatti.html", "Contatti")]
 
 ICONS = {
  "ruler": '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
@@ -22,6 +21,7 @@ ICONS = {
  "bell": '<path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8V5.5M9.5 5.5h5"/>',
  "helm": '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/>',
  "leaf": '<path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',
+ "coffee": '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M7 3v2M10 3v2M13 3v2"/>',
  "pulse": '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
  "plus": '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/>',
 }
@@ -37,7 +37,7 @@ def page(fname, title, desc, body, head=None, base=False):
     for href, label in NAV:
         if href == "contatti.html":
             cur = ' aria-current="page"' if fname == href else ""
-            items += f'<li><a class="btn" href="{href}"{cur}>Parliamone</a></li>\n'
+            items += f'<li><a class="btn" href="{href}"{cur}>Scrivici</a></li>\n'
         else:
             cur = ' aria-current="page"' if fname == href else ""
             items += f'<li><a href="{href}"{cur}>{label}</a></li>\n'
@@ -82,7 +82,7 @@ def page(fname, title, desc, body, head=None, base=False):
 </main>
 <footer>
   <div class="wrap foot">
-    <span><strong>App-Lab</strong> · Laboratorio di applicazioni web su misura<br>© 2026 App-Lab</span>
+    <span><strong>App-Lab</strong> · App utili per tutti, al prezzo di un caffè<br>© 2026 App-Lab</span>
     <nav aria-label="Piè di pagina"><ul>{foot}</ul></nav>
   </div>
 </footer>
@@ -96,11 +96,11 @@ def page(fname, title, desc, body, head=None, base=False):
         f.write(html)
 
 BAND = """<section><div class="wrap"><div class="band">
-<h2>Hai qualcosa che vorresti semplificare?</h2>
-<p>Raccontaci come lavori oggi. Il primo confronto è gratuito e senza impegno.</p>
-<a class="btn" href="contatti.html">Parliamone</a></div></div></section>"""
+<h2>Hai un’idea o una domanda?</h2>
+<p>Scrivici: i suggerimenti ci aiutano a creare app sempre più utili.</p>
+<a class="btn" href="contatti.html">Scrivici</a></div></div></section>"""
 
-# ---------- PROGETTI (url=None -> "In arrivo", senza link)
+# ---------- APP (url=None -> "In arrivo", senza link)
 PROJECTS = [
  dict(icon="helm", name="Timone", status="Disponibile", url="https://rupi7800-blip.github.io/Timone-sito/",
       text="Controllo e analisi aziendale per le imprese italiane: bilanci, indici, budget e scenari in un unico strumento.", cta="Scopri Timone"),
@@ -110,8 +110,8 @@ PROJECTS = [
       text="Giardino, orto e prato: schede, calendario delle attività, meteo e consigli, anche senza connessione."),
  dict(icon="pulse", name="Consulente del Movimento", status="In arrivo", url=None,
       text="Un consulente digitale per il movimento. Maggiori dettagli a breve."),
- dict(icon="plus", name="Prossimo progetto", status="In definizione", url=None,
-      text="Un altro strumento pensato per il mondo del lavoro. Ne parleremo presto."),
+ dict(icon="plus", name="Prossima app", status="In definizione", url=None,
+      text="Un altro strumento utile per le attività di ogni giorno. Ne parleremo presto."),
 ]
 
 def project_cards(items):
@@ -126,143 +126,98 @@ def project_cards(items):
     return f'<div class="projects">{out}</div>'
 
 # ---------- HOME
-page("index.html", "App-Lab – Applicazioni web su misura per professionisti e piccole imprese",
- "Applicazioni web su misura per professionisti, artigiani, commercianti, ristorazione, ricettività e piccole imprese. Meno lavoro ripetitivo.",
+page("index.html", "App-Lab – App utili per tutti, al prezzo di un caffè",
+ "App-Lab crea app web utili e semplici, alla portata di tutti: costano l’equivalente di un caffè al mese.",
  """<section class="hero"><div class="wrap hero-grid"><div>
-<div class="eyebrow">Laboratorio di applicazioni web su misura</div>
-<h1>App su misura per il tuo lavoro.</h1>
-<p class="lead">Creiamo applicazioni web per liberi professionisti, artigiani, commercianti, attività ricettive e ristorazione, ditte individuali e PMI. Strumenti semplici che tolgono carta, fogli Excel e compiti ripetitivi, e ti restituiscono tempo.</p>
-<div class="cta"><a class="btn" href="contatti.html">Raccontaci cosa ti serve</a><a class="btn ghost" href="esempi.html">Guarda cosa possiamo fare</a></div>
-<ul class="chips" aria-label="Esempi di applicazioni"><li>[[ic:calendar]]Agende e prenotazioni</li><li>[[ic:doc]]Preventivi</li><li>[[ic:users]]Clienti</li><li>[[ic:box]]Magazzino</li></ul>
-</div><img class="hero-logo" src="img/logo.webp" width="640" height="640" alt="App-Lab, laboratorio di applicazioni web su misura" fetchpriority="high"></div></section>
+<div class="eyebrow">Laboratorio di applicazioni web</div>
+<h1>App utili per tutti, al prezzo di un caffè.</h1>
+<p class="lead">La tecnologia può semplificare alcuni lavori e aiutarci a gestire meglio il nostro tempo. Deve essere alla portata di tutti: per questo le nostre app costano l’equivalente di un caffè al mese.</p>
+<div class="cta"><a class="btn" href="progetti.html">Scopri le app</a><a class="btn ghost" href="filosofia.html">La nostra idea</a></div>
+<ul class="chips" aria-label="Le caratteristiche delle nostre app"><li>[[ic:coffee]]Un caffè al mese</li><li>[[ic:clock]]Più tempo per te</li><li>[[ic:users]]Alla portata di tutti</li><li>[[ic:devices]]Da telefono e computer</li></ul>
+</div><img class="hero-logo" src="img/logo.webp" width="640" height="640" alt="App-Lab, laboratorio di applicazioni web" fetchpriority="high"></div></section>
 
 <section class="alt"><div class="wrap">
-<h2>Non un software generico. Il tuo.</h2>
-<p class="sub">I programmi “per tutti” ti obbligano a cambiare il modo di lavorare. Noi facciamo il contrario: partiamo da come lavori tu e costruiamo lo strumento intorno a te.</p>
-<div class="grid four">
-<div class="card"><div class="ico">[[ic:ruler]]</div><h3>Su misura</h3><p>Solo le funzioni che ti servono, con le parole e i passaggi del tuo mestiere.</p></div>
-<div class="card"><div class="ico">[[ic:clock]]</div><h3>Meno lavoro ripetitivo</h3><p>Preventivi, promemoria, schede clienti, scadenze: ciò che oggi fai a mano può diventare automatico.</p></div>
-<div class="card"><div class="ico">[[ic:devices]]</div><h3>Da qualsiasi dispositivo</h3><p>Si usano dal browser di PC, tablet e smartphone. Non c’è nulla da installare.</p></div>
-<div class="card"><div class="ico">[[ic:chat]]</div><h3>Un solo interlocutore</h3><p>Parli con chi progetta e sviluppa, in italiano semplice, senza gergo tecnico.</p></div>
+<h2>Tre idee semplici</h2>
+<p class="sub">Strumenti utili, facili da usare e a un prezzo che non pesa su nessuno.</p>
+<div class="grid">
+<div class="card"><div class="ico">[[ic:devices]]</div><h3>Semplici</h3><p>Poche funzioni, chiare, che si usano dal primo momento, dal telefono o dal computer.</p></div>
+<div class="card"><div class="ico">[[ic:coffee]]</div><h3>Quasi gratuite</h3><p>Costano l’equivalente di un caffè al mese: un prezzo alla portata di chiunque.</p></div>
+<div class="card"><div class="ico">[[ic:users]]</div><h3>Per tutti</h3><p>Pensate per le attività di ogni giorno di chiunque, anche senza competenze informatiche.</p></div>
 </div></div></section>
 
 <section><div class="wrap split">
-<div><h2>Pensato per chi ha un’attività da portare avanti</h2>
-<p class="sub">Non servono competenze informatiche. Serve solo sapere cosa vorresti fosse più semplice.</p>
-<ul class="check">
-<li><strong>Liberi professionisti</strong> – consulenti, tecnici, terapisti, formatori</li>
-<li><strong>Artigiani</strong> – installatori, officine, laboratori, imprese edili</li>
-<li><strong>Commercianti</strong> – negozi, botteghe, attività di vendita al dettaglio</li>
-<li><strong>Attività ricettive e ristorazione</strong> – hotel, B&amp;B, agriturismi, ristoranti, bar, pizzerie</li>
-<li><strong>Ditte individuali</strong> – piccole attività che fanno tutto da sole</li>
-<li><strong>Piccole e medie imprese</strong> – team che hanno superato i fogli di calcolo</li></ul></div>
-<div class="card"><h3>Un’idea ancora vaga?</h3><p>Va benissimo. Molti progetti nascono da una frase come “vorrei non dover rifare sempre le stesse cose”. Ti aiutiamo a trasformarla in uno strumento concreto.</p></div>
+<div><h2>Come offrire un caffè a chi ti ha aiutato</h2>
+<p class="sub">Quando un’app ti fa risparmiare tempo in un’attività quotidiana, ti sta dando una mano. Un caffè al mese è il modo di ringraziarla: un piccolo gesto, alla portata di tutti.</p>
+<p><a href="filosofia.html">Scopri la nostra idea →</a></p></div>
+<div class="card"><div class="ico">[[ic:coffee]]</div><h3>Il prezzo di un caffè</h3><p>Un importo minimo ogni mese, che chiunque può permettersi.</p></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
-<h2>Come funziona, in breve</h2>
-<p class="sub">In sintesi: dal primo confronto alla consegna e al supporto.</p>
-<ol class="steps">
-<li><h3>Ascolto</h3><p>Ci racconti la tua giornata e dove perdi più tempo.</p></li>
-<li><h3>Proposta</h3><p>Ti diciamo cosa faremo, in quanto tempo e a che costo.</p></li>
-<li><h3>Sviluppo a tappe</h3><p>Vedi l’avanzamento man mano e puoi correggere la rotta.</p></li>
-<li><h3>Consegna e supporto</h3><p>Ti affianchiamo all’avvio e dopo.</p></li>
-</ol>
-<p class="mt"><a href="come-lavoriamo.html">Scopri il metodo nel dettaglio →</a></p>
-</div></section>
-
-<section><div class="wrap">
-<h2>I nostri progetti</h2>
-<p class="sub">Oltre ai lavori su misura, sviluppiamo strumenti nostri pensati per il mondo del lavoro.</p>
+<h2>Le nostre app</h2>
+<p class="sub">Strumenti nati per semplificare le attività di ogni giorno.</p>
 """ + project_cards(PROJECTS[:3]) + """
-<p class="mt"><a href="progetti.html">Vedi tutti i progetti →</a></p>
+<p class="mt"><a href="progetti.html">Vedi tutte le app →</a></p>
 </div></section>
 """ + BAND)
 
-# ---------- SERVIZI
-page("servizi.html", "Servizi – App-Lab", "Cosa realizziamo: applicazioni web su misura, automazioni, integrazioni e assistenza continua.",
- """<section class="page-head"><div class="wrap"><div class="eyebrow">Servizi</div>
-<h1>Cosa possiamo fare per te</h1>
-<p class="lead">Quattro aree di lavoro. Spesso un progetto ne unisce più di una.</p></div></section>
-<section><div class="wrap"><div class="grid four">
-<div class="card"><div class="ico">[[ic:blocks]]</div><h3>Applicazioni web su misura</h3><p>Gestionali, agende, schede clienti, portali riservati. Progettati sui tuoi processi, non adattati da un modello generico.</p></div>
-<div class="card"><div class="ico">[[ic:gear]]</div><h3>Automazione di attività</h3><p>Promemoria, riepiloghi, documenti, calcoli: i compiti ripetitivi li svolge l’applicazione al posto tuo.</p></div>
-<div class="card"><div class="ico">[[ic:link]]</div><h3>Collegamenti tra strumenti</h3><p>Mettiamo in comunicazione i programmi che già usi, così i dati non si ricopiano più a mano.</p></div>
-<div class="card"><div class="ico">[[ic:lifebuoy]]</div><h3>Assistenza e miglioramenti</h3><p>Dopo la consegna restiamo disponibili per correzioni, nuove funzioni e formazione di chi la usa.</p></div>
-</div></div></section>
-<section class="alt faq"><div class="wrap"><h2>Domande frequenti</h2><p class="sub">Le cose che ci chiedono più spesso.</p>
-<details><summary>Devo capire di informatica?</summary><p>No. Ti guidiamo noi e ti spieghiamo tutto in modo semplice. Tu devi solo conoscere il tuo lavoro.</p></details>
-<details><summary>Cosa significa “applicazione web”?</summary><p>È un programma che si apre dal browser, come un sito, ma fa cose utili al tuo lavoro. Funziona su computer, tablet e telefono, senza installazioni.</p></details>
-<details><summary>Quanto costa?</summary><p>Dipende da cosa serve. Dopo il primo confronto ti diamo una proposta scritta con costi e tempi, prima di iniziare.</p></details>
-<details><summary>I miei dati sono al sicuro?</summary><p>Trattiamo i dati con attenzione e li gestiamo nel rispetto della normativa. Ne parliamo insieme nella fase di proposta.</p></details>
-<details><summary>Posso far modificare l’applicazione in futuro?</summary><p>Sì. Un’applicazione cresce con la tua attività: possiamo aggiungere funzioni e modifiche quando servono.</p></details>
-</div></section>
-""" + BAND)
+# ---------- LA NOSTRA IDEA
+page("filosofia.html", "La nostra idea – App-Lab",
+ "La tecnologia deve essere alla portata di tutti: le app di App-Lab semplificano le attività di ogni giorno e costano l’equivalente di un caffè al mese.",
+ """<section class="page-head"><div class="wrap"><div class="eyebrow">La nostra idea</div>
+<h1>La tecnologia deve essere alla portata di tutti</h1>
+<p class="lead">Può semplificare alcuni lavori e aiutarci a gestire meglio il nostro tempo. Per questo creiamo app utili, semplici e a un prezzo minimo.</p></div></section>
 
-# ---------- COME LAVORIAMO
-page("come-lavoriamo.html", "Come lavoriamo – App-Lab", "Il metodo di App-Lab: ascolto, proposta, sviluppo a tappe, consegna e supporto.",
- """<section class="page-head"><div class="wrap"><div class="eyebrow">Metodo</div>
-<h1>Un percorso semplice, senza sorprese</h1>
-<p class="lead">Sai sempre a che punto siamo e cosa succede dopo.</p></div></section>
-<section><div class="wrap"><ol class="steps">
-<li><h3>Ascolto</h3><p>Un primo colloquio, anche online, per capire la tua attività e i punti che ti fanno perdere tempo. Gratuito e senza impegno.</p></li>
-<li><h3>Proposta</h3><p>Ti presentiamo cosa realizzeremo, con tempi e costi chiari, prima di iniziare qualsiasi lavoro.</p></li>
-<li><h3>Sviluppo a tappe</h3><p>Costruiamo a piccoli passi e ti mostriamo il risultato spesso. Così correggiamo subito ciò che non va.</p></li>
-<li><h3>Consegna e avvio</h3><p>Pubblichiamo l’applicazione e ti insegniamo a usarla. Trovi tutto già pronto.</p></li>
-<li><h3>Supporto</h3><p>Restiamo disponibili per assistenza, modifiche e nuove idee man mano che la tua attività cresce.</p></li>
-</ol></div></section>
-<section class="alt"><div class="wrap split">
-<div><h2>I nostri principi</h2></div>
+<section><div class="wrap split">
+<div><h2>Perché esiste App-Lab</h2>
+<p class="sub">Crediamo che gli strumenti che ci fanno risparmiare tempo non debbano essere un lusso. App-Lab nasce per creare app utili a tutti, a un prezzo che non esclude nessuno.</p></div>
 <ul class="check">
-<li><strong>Chiarezza:</strong> parole semplici, nessun gergo inutile.</li>
 <li><strong>Semplicità:</strong> poche funzioni, fatte bene, facili da usare.</li>
-<li><strong>Trasparenza:</strong> costi e tempi concordati prima di iniziare.</li>
-<li><strong>Tuo il risultato:</strong> costruiamo intorno al tuo modo di lavorare.</li></ul>
+<li><strong>Prezzo minimo:</strong> l’equivalente di un caffè al mese.</li>
+<li><strong>Utilità quotidiana:</strong> aiutano nelle attività di ogni giorno.</li>
+<li><strong>Per tutti:</strong> senza bisogno di competenze informatiche.</li></ul>
+</div></section>
+
+<section class="alt"><div class="wrap split">
+<div><h2>Un caffè al mese</h2>
+<p class="sub">Le nostre app sono quasi gratuite: costano l’equivalente di un caffè al mese.</p></div>
+<div class="card"><div class="ico">[[ic:coffee]]</div><h3>Un piccolo gesto</h3><p>È come offrire un caffè a qualcuno che ti ha aiutato in un’attività quotidiana: costa poco, e il suo valore si sente ogni giorno.</p></div>
+</div></section>
+
+<section class="faq"><div class="wrap"><h2>Domande frequenti</h2><p class="sub">Le cose che ci chiedono più spesso.</p>
+<details><summary>Quanto costano le app?</summary><p>Quasi niente: l’equivalente di un caffè al mese.</p></details>
+<details><summary>Devo saper usare bene il computer?</summary><p>No. Le app sono pensate per essere chiare e semplici, anche per chi non ha dimestichezza con la tecnologia.</p></details>
+<details><summary>Su quali dispositivi funzionano?</summary><p>Sono applicazioni web: si aprono dal browser di telefono, tablet e computer.</p></details>
+<details><summary>I miei dati sono al sicuro?</summary><p>Trattiamo i dati con attenzione e nel rispetto della normativa. Trovi i dettagli nell’<a href="privacy.html">informativa privacy</a>.</p></details>
+<details><summary>Posso proporre un’idea?</summary><p>Certo: scrivici dalla pagina <a href="contatti.html">Contatti</a>. I suggerimenti ci aiutano a decidere quali app creare.</p></details>
 </div></section>
 """ + BAND)
 
-# ---------- ESEMPI
-cards = [("[[ic:calendar]]","Agende e prenotazioni","Appuntamenti online per i tuoi clienti, con promemoria automatici che riducono le assenze.","Liberi professionisti"),
-("[[ic:doc]]","Preventivi e documenti","Preventivi, schede di lavoro e riepiloghi in pochi clic, con il tuo stile e i tuoi listini.","Artigiani"),
-("[[ic:users]]","Gestione clienti","Anagrafiche, storico dei lavori, note e scadenze in un unico posto sempre aggiornato.","Ditte individuali"),
-("[[ic:box]]","Magazzino e ordini","Controllo di scorte, forniture e ordini, al posto di fogli di calcolo sparsi.","Commercianti"),
-("[[ic:bars]]","Pannelli di controllo","Numeri chiave dell’attività a colpo d’occhio: incassi, lavori aperti, scadenze.","PMI"),
-("[[ic:bell]]","Prenotazioni e ospiti","Tavoli, camere e arrivi in un unico calendario, con conferme e promemoria automatici agli ospiti.","Attività ricettive e ristorazione")]
-cx = "".join(f'<div class="card"><div class="ico">{i}</div><span class="tag">{t}</span><h3>{h}</h3><p>{p}</p></div>' for i,h,p,t in cards)
-page("esempi.html", "Esempi di applicazioni – App-Lab", "Esempi del tipo di applicazioni web su misura che App-Lab può realizzare per la tua attività.",
- f"""<section class="page-head"><div class="wrap"><div class="eyebrow">Esempi</div>
-<h1>Il tipo di strumenti che realizziamo</h1>
-<p class="lead">Idee per capire cosa è possibile. Ogni applicazione viene poi disegnata sulla tua attività.</p></div></section>
-<section><div class="wrap"><div class="grid">{cx}</div>
-<p class="note mt">Questi sono esempi illustrativi del tipo di lavoro, non progetti di clienti.</p></div></section>
-""" + BAND)
-
-# ---------- PROGETTI
-page("progetti.html", "I nostri progetti – App-Lab", "Gli strumenti sviluppati da App-Lab per il mondo del lavoro: Timone e i prossimi progetti in arrivo.",
- """<section class="page-head"><div class="wrap"><div class="eyebrow">Progetti</div>
-<h1>Gli strumenti che sviluppiamo per conto nostro</h1>
-<p class="lead">Accanto alle app su misura per i clienti, costruiamo strumenti pensati per chi lavora. Alcuni sono già disponibili, altri arriveranno presto.</p></div></section>
+# ---------- APP
+page("progetti.html", "Le nostre app – App-Lab", "Le app di App-Lab: strumenti semplici per le attività di ogni giorno, al prezzo di un caffè al mese.",
+ """<section class="page-head"><div class="wrap"><div class="eyebrow">Le app</div>
+<h1>Le nostre app</h1>
+<p class="lead">Strumenti semplici per alleggerire le attività di ogni giorno e gestire meglio il tempo, al prezzo di un caffè al mese. Alcune sono già disponibili, altre arriveranno presto.</p></div></section>
 <section><div class="wrap">""" + project_cards(PROJECTS) + """
-<p class="note mt">I progetti “in arrivo” non sono ancora disponibili: i collegamenti compariranno qui quando saranno pronti.</p>
+<p class="note mt">Le app “in arrivo” non sono ancora disponibili: i collegamenti compariranno qui quando saranno pronte.</p>
 </div></section>
 """ + BAND)
 
 # ---------- CONTATTI
-page("contatti.html", "Contatti – App-Lab", "Contatta App-Lab: raccontaci cosa vorresti semplificare nella tua attività. Primo confronto gratuito.",
+page("contatti.html", "Contatti – App-Lab", "Scrivi ad App-Lab: una domanda, un suggerimento o un’idea per una nuova app.",
  f"""<section class="page-head"><div class="wrap"><div class="eyebrow">Contatti</div>
-<h1>Parliamone</h1>
-<p class="lead">Descrivi in poche righe la tua attività e cosa vorresti semplificare. Ti rispondiamo con calma, senza impegno.</p></div></section>
+<h1>Scrivici</h1>
+<p class="lead">Hai una domanda, un suggerimento o un’idea per una nuova app? Raccontacela: ti rispondiamo con calma.</p></div></section>
 <section><div class="wrap split">
 <form id="contact" data-email="{EMAIL}">
-<label>Nome e cognome<input name="nome" required autocomplete="name"></label>
+<label>Nome<input name="nome" required autocomplete="name"></label>
 <label>Email<input type="email" name="email" required autocomplete="email"></label>
-<label>Che attività svolgi?<select name="tipo"><option>Libero professionista</option><option>Artigiano</option><option>Commerciante</option><option>Attività ricettiva o ristorazione</option><option>Ditta individuale</option><option>PMI</option><option>Altro</option></select></label>
-<label>Cosa vorresti semplificare?<textarea name="messaggio" required></textarea></label>
-<button class="btn" type="submit">Invia richiesta</button>
+<label>Di cosa vuoi parlarci?<select name="tipo"><option>Una domanda su un’app</option><option>Un suggerimento</option><option>Un’idea per una nuova app</option><option>Altro</option></select></label>
+<label>Il tuo messaggio<textarea name="messaggio" required></textarea></label>
+<button class="btn" type="submit">Invia messaggio</button>
 <p class="note">Si aprirà il tuo programma di posta con il messaggio già pronto. Leggi la <a href="privacy.html">informativa privacy</a>.</p>
 </form>
-<div class="card"><h3>Oppure scrivici direttamente</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-<p>Il primo colloquio è gratuito: serve a capire se e come possiamo aiutarti.</p></div>
+<div class="card"><div class="ico">[[ic:chat]]</div><h3>Oppure scrivici direttamente</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>I tuoi suggerimenti ci aiutano a creare app sempre più utili.</p></div>
 </div></section>""")
 
 # ---------- PRIVACY
@@ -276,10 +231,18 @@ page("privacy.html", "Privacy – App-Lab", "Informativa sul trattamento dei dat
 </div></section>""")
 
 # 404 (base href: se si usa un dominio proprio alla radice, rimuovere base=True)
-# 404, robots, sitemap
 page("404.html", "Pagina non trovata – App-Lab", "Pagina non trovata.",
  '<section class="hero"><div class="wrap"><h1>Pagina non trovata</h1><p class="lead">Il link potrebbe essere errato o la pagina spostata.</p><a class="btn" href="index.html">Torna alla home</a></div></section>', base=True)
 
-pages=[h for h,_ in NAV]+["privacy.html"]
-open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{'' if h=='index.html' else h}</loc></url>\n" for h in pages)+'</urlset>\n')
-open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+# ---------- Pagine spostate: rimandano alla nuova destinazione
+MOVED = {"servizi.html": "index.html", "esempi.html": "progetti.html", "come-lavoriamo.html": "filosofia.html"}
+for old, new in MOVED.items():
+    with open(os.path.join(OUT, old), "w", encoding="utf-8") as f:
+        f.write(f'<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                f'<title>Pagina spostata – App-Lab</title>\n<meta name="robots" content="noindex">\n'
+                f'<meta http-equiv="refresh" content="0; url={new}">\n<link rel="canonical" href="{SITE}{"" if new == "index.html" else new}">\n</head>\n'
+                f'<body><p>Questa pagina si è spostata: <a href="{new}">vai alla nuova pagina</a>.</p></body>\n</html>\n')
+
+pages = [h for h, _ in NAV] + ["privacy.html"]
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{'' if h == 'index.html' else h}</loc></url>\n" for h in pages) + '</urlset>\n')
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")

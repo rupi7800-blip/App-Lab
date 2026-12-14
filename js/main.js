@@ -16,7 +16,7 @@ if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const body = `Nome: ${d.get('nome')}\nEmail: ${d.get('email')}\nAttività: ${d.get('tipo')}\n\n${d.get('messaggio')}`;
+    const body = `Nome: ${d.get('nome')}\nEmail: ${d.get('email')}\nArgomento: ${d.get('tipo')}\n\n${d.get('messaggio')}`;
     location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Richiesta dal sito App-Lab')}&body=${encodeURIComponent(body)}`;
   });
 }
