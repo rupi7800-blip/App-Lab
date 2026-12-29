@@ -21,7 +21,7 @@ ICONS = {
  "bell": '<path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8V5.5M9.5 5.5h5"/>',
  "helm": '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/>',
  "leaf": '<path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',
- "coffee": '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M7 3v2M10 3v2M13 3v2"/>',
+ "tag": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
  "pulse": '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
  "plus": '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/>',
 }
@@ -82,7 +82,7 @@ def page(fname, title, desc, body, head=None, base=False):
 </main>
 <footer>
   <div class="wrap foot">
-    <span><strong>App-Lab</strong> · App utili per tutti, al prezzo di un caffè<br>© 2026 App-Lab</span>
+    <span><strong>App-Lab</strong> · App che aiutano ogni giorno, a un prezzo accessibile<br>© 2026 App-Lab</span>
     <nav aria-label="Piè di pagina"><ul>{foot}</ul></nav>
   </div>
 </footer>
@@ -126,14 +126,14 @@ def project_cards(items):
     return f'<div class="projects">{out}</div>'
 
 # ---------- HOME
-page("index.html", "App-Lab – App utili per tutti, al prezzo di un caffè",
- "App-Lab crea app web utili e semplici, alla portata di tutti: costano l’equivalente di un caffè al mese.",
+page("index.html", "App-Lab – App che aiutano ogni giorno, a un prezzo accessibile a tutti",
+ "App-Lab costruisce app web che aiutano nella quotidianità, semplici e utili, a un prezzo accessibile a tutti.",
  """<section class="hero"><div class="wrap hero-grid"><div>
 <div class="eyebrow">Laboratorio di applicazioni web</div>
-<h1>App utili per tutti, al prezzo di un caffè.</h1>
-<p class="lead">La tecnologia può semplificare alcuni lavori e aiutarci a gestire meglio il nostro tempo. Deve essere alla portata di tutti: per questo le nostre app costano l’equivalente di un caffè al mese.</p>
+<h1>App che aiutano ogni giorno, a un prezzo accessibile a tutti.</h1>
+<p class="lead">Costruiamo app che aiutano nella quotidianità: la tecnologia può semplificare alcuni lavori e farci gestire meglio il tempo, e deve essere alla portata di tutti. Per questo manteniamo un prezzo accessibile a chiunque.</p>
 <div class="cta"><a class="btn" href="progetti.html">Scopri le app</a><a class="btn ghost" href="filosofia.html">La nostra idea</a></div>
-<ul class="chips" aria-label="Le caratteristiche delle nostre app"><li>[[ic:coffee]]Un caffè al mese</li><li>[[ic:clock]]Più tempo per te</li><li>[[ic:users]]Alla portata di tutti</li><li>[[ic:devices]]Da telefono e computer</li></ul>
+<ul class="chips" aria-label="Le caratteristiche delle nostre app"><li>[[ic:tag]]Prezzo accessibile</li><li>[[ic:clock]]Più tempo per te</li><li>[[ic:users]]Alla portata di tutti</li><li>[[ic:devices]]Da telefono e computer</li></ul>
 </div><img class="hero-logo" src="img/logo.webp" width="640" height="640" alt="App-Lab, laboratorio di applicazioni web" fetchpriority="high"></div></section>
 
 <section class="alt"><div class="wrap">
@@ -141,15 +141,15 @@ page("index.html", "App-Lab – App utili per tutti, al prezzo di un caffè",
 <p class="sub">Strumenti utili, facili da usare e a un prezzo che non pesa su nessuno.</p>
 <div class="grid">
 <div class="card"><div class="ico">[[ic:devices]]</div><h3>Semplici</h3><p>Poche funzioni, chiare, che si usano dal primo momento, dal telefono o dal computer.</p></div>
-<div class="card"><div class="ico">[[ic:coffee]]</div><h3>Quasi gratuite</h3><p>Costano l’equivalente di un caffè al mese: un prezzo alla portata di chiunque.</p></div>
+<div class="card"><div class="ico">[[ic:tag]]</div><h3>Prezzo accessibile</h3><p>Teniamo i prezzi bassi di proposito: la tecnologia utile non deve essere un lusso.</p></div>
 <div class="card"><div class="ico">[[ic:users]]</div><h3>Per tutti</h3><p>Pensate per le attività di ogni giorno di chiunque, anche senza competenze informatiche.</p></div>
 </div></div></section>
 
 <section><div class="wrap split">
-<div><h2>Come offrire un caffè a chi ti ha aiutato</h2>
-<p class="sub">Quando un’app ti fa risparmiare tempo in un’attività quotidiana, ti sta dando una mano. Un caffè al mese è il modo di ringraziarla: un piccolo gesto, alla portata di tutti.</p>
+<div><h2>Pensate per la vita di ogni giorno</h2>
+<p class="sub">Le nostre app nascono da una domanda semplice: come possiamo rendere più leggera una cosa che facciamo ogni giorno? Vogliamo darti una mano concreta, senza complicazioni.</p>
 <p><a href="filosofia.html">Scopri la nostra idea →</a></p></div>
-<div class="card"><div class="ico">[[ic:coffee]]</div><h3>Il prezzo di un caffè</h3><p>Un importo minimo ogni mese, che chiunque può permettersi.</p></div>
+<div class="card"><div class="ico">[[ic:clock]]</div><h3>Più tempo per te</h3><p>Meno fatica nelle attività ripetitive, più tempo per ciò che conta davvero.</p></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -162,29 +162,29 @@ page("index.html", "App-Lab – App utili per tutti, al prezzo di un caffè",
 
 # ---------- LA NOSTRA IDEA
 page("filosofia.html", "La nostra idea – App-Lab",
- "La tecnologia deve essere alla portata di tutti: le app di App-Lab semplificano le attività di ogni giorno e costano l’equivalente di un caffè al mese.",
+ "La tecnologia deve essere alla portata di tutti: App-Lab costruisce app che aiutano nella quotidianità, a un prezzo accessibile a chiunque.",
  """<section class="page-head"><div class="wrap"><div class="eyebrow">La nostra idea</div>
 <h1>La tecnologia deve essere alla portata di tutti</h1>
-<p class="lead">Può semplificare alcuni lavori e aiutarci a gestire meglio il nostro tempo. Per questo creiamo app utili, semplici e a un prezzo minimo.</p></div></section>
+<p class="lead">Può semplificare alcuni lavori e aiutarci a gestire meglio il nostro tempo. Per questo creiamo app utili, semplici e a un prezzo accessibile.</p></div></section>
 
 <section><div class="wrap split">
 <div><h2>Perché esiste App-Lab</h2>
 <p class="sub">Crediamo che gli strumenti che ci fanno risparmiare tempo non debbano essere un lusso. App-Lab nasce per creare app utili a tutti, a un prezzo che non esclude nessuno.</p></div>
 <ul class="check">
 <li><strong>Semplicità:</strong> poche funzioni, fatte bene, facili da usare.</li>
-<li><strong>Prezzo minimo:</strong> l’equivalente di un caffè al mese.</li>
+<li><strong>Prezzo accessibile:</strong> un costo pensato perché nessuno resti escluso.</li>
 <li><strong>Utilità quotidiana:</strong> aiutano nelle attività di ogni giorno.</li>
 <li><strong>Per tutti:</strong> senza bisogno di competenze informatiche.</li></ul>
 </div></section>
 
 <section class="alt"><div class="wrap split">
-<div><h2>Un caffè al mese</h2>
-<p class="sub">Le nostre app sono quasi gratuite: costano l’equivalente di un caffè al mese.</p></div>
-<div class="card"><div class="ico">[[ic:coffee]]</div><h3>Un piccolo gesto</h3><p>È come offrire un caffè a qualcuno che ti ha aiutato in un’attività quotidiana: costa poco, e il suo valore si sente ogni giorno.</p></div>
+<div><h2>Un prezzo per tutti</h2>
+<p class="sub">Costruiamo app che aiutano nella quotidianità mantenendo un prezzo accessibile a tutti.</p></div>
+<div class="card"><div class="ico">[[ic:tag]]</div><h3>La tecnologia non è un lusso</h3><p>Gli strumenti che fanno risparmiare tempo devono poter essere usati da chiunque, non solo da chi può permetterseli.</p></div>
 </div></section>
 
 <section class="faq"><div class="wrap"><h2>Domande frequenti</h2><p class="sub">Le cose che ci chiedono più spesso.</p>
-<details><summary>Quanto costano le app?</summary><p>Quasi niente: l’equivalente di un caffè al mese.</p></details>
+<details><summary>Quanto costano le app?</summary><p>Teniamo i prezzi bassi di proposito, perché la tecnologia utile deve essere alla portata di tutti. Il prezzo di ciascuna app sarà indicato quando l’app è disponibile.</p></details>
 <details><summary>Devo saper usare bene il computer?</summary><p>No. Le app sono pensate per essere chiare e semplici, anche per chi non ha dimestichezza con la tecnologia.</p></details>
 <details><summary>Su quali dispositivi funzionano?</summary><p>Sono applicazioni web: si aprono dal browser di telefono, tablet e computer.</p></details>
 <details><summary>I miei dati sono al sicuro?</summary><p>Trattiamo i dati con attenzione e nel rispetto della normativa. Trovi i dettagli nell’<a href="privacy.html">informativa privacy</a>.</p></details>
@@ -193,10 +193,10 @@ page("filosofia.html", "La nostra idea – App-Lab",
 """ + BAND)
 
 # ---------- APP
-page("progetti.html", "Le nostre app – App-Lab", "Le app di App-Lab: strumenti semplici per le attività di ogni giorno, al prezzo di un caffè al mese.",
+page("progetti.html", "Le nostre app – App-Lab", "Le app di App-Lab: strumenti semplici per le attività di ogni giorno, a un prezzo accessibile a tutti.",
  """<section class="page-head"><div class="wrap"><div class="eyebrow">Le app</div>
 <h1>Le nostre app</h1>
-<p class="lead">Strumenti semplici per alleggerire le attività di ogni giorno e gestire meglio il tempo, al prezzo di un caffè al mese. Alcune sono già disponibili, altre arriveranno presto.</p></div></section>
+<p class="lead">Strumenti semplici per alleggerire le attività di ogni giorno e gestire meglio il tempo, a un prezzo accessibile a tutti. Alcune sono già disponibili, altre arriveranno presto.</p></div></section>
 <section><div class="wrap">""" + project_cards(PROJECTS) + """
 <p class="note mt">Le app “in arrivo” non sono ancora disponibili: i collegamenti compariranno qui quando saranno pronte.</p>
 </div></section>
